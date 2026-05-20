@@ -8,13 +8,17 @@ import { Textarea } from "@/components/ui/textarea";
 
 export function TaskForm({
   users,
-  task
+  task,
+  defaultDeadline
 }: {
   users: Pick<User, "id" | "name" | "email">[];
   task?: Task;
+  defaultDeadline?: string;
 }) {
   const action = task ? updateTaskAction : createTaskAction;
-  const deadline = task ? new Date(task.deadline).toISOString().slice(0, 16) : "";
+  const deadline = task
+    ? new Date(task.deadline).toISOString().slice(0, 16)
+    : defaultDeadline ?? "";
 
   return (
     <form action={action} className="grid gap-5">

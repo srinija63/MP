@@ -49,6 +49,7 @@ export async function createTaskAction(formData: FormData) {
   });
 
   revalidatePath("/dashboard/tasks");
+  revalidatePath("/dashboard/calendar");
   redirect("/dashboard/tasks/" + task.id);
 }
 
